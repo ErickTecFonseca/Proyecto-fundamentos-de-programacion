@@ -1,14 +1,18 @@
 # Calcula la prioridad de varias colonias para recibir recursos publicos.
 
+
 def pedir_nombre():
+    """Pide el nombre de la colonia hasta que tenga solo letras y espacios."""
     while True:
         nombre = input("Nombre de la colonia: ").strip()
 
         if nombre.replace(" ", "").isalpha():
-            return nombre.title()  #Funcion super interesante que hace mayusculas las letras del inicio
+            return nombre.title()
         print("  Usa solo letras y espacios.")
 
+
 def pedir_numero(mensaje, minimo, maximo, tipo=float):
+    """Pide un numero dentro de un rango y lo regresa del tipo indicado."""
     while True:
         try:
             valor = tipo(input(mensaje))
@@ -20,6 +24,7 @@ def pedir_numero(mensaje, minimo, maximo, tipo=float):
 
 
 def calcular_puntuacion(gravedades, iluminacion, areas_verdes, habitantes):
+    """Calcula la puntuacion de prioridad de una colonia (0 a 100)."""
     puntos_infra = sum(gravedades)
     if puntos_infra > 100:
         puntos_infra = 100
@@ -35,6 +40,7 @@ def calcular_puntuacion(gravedades, iluminacion, areas_verdes, habitantes):
 
 
 def obtener_prioridad(puntuacion):
+    """Regresa la prioridad (Alta, Media o Baja) segun la puntuacion."""
     if puntuacion >= 70:
         return "Alta"
     elif puntuacion >= 40:
@@ -44,6 +50,7 @@ def obtener_prioridad(puntuacion):
 
 
 def cargar_colonias():
+    """Lee las colonias de colonias.txt y las regresa en una matriz."""
     matriz = []
     try:
         archivo = open("colonias.txt", "r")
@@ -57,14 +64,16 @@ def cargar_colonias():
 
 
 def guardar_colonias(matriz):
+    """Guarda la matriz de colonias en el archivo colonias.txt."""
     archivo = open("colonias.txt", "w")
     for fila in matriz:
-        archivo.write(fila[0] + "," + str(round(fila[1], 2)) + "," + fila[2] + "\n")
+        archivo.write(fila[0] + "," + str(round(fila[1], 2)) + ","
+                      + fila[2] + "\n")
     archivo.close()
 
 
 def main():
-
+    """Registra colonias, muestra sus resultados y genera el reporte."""
     matriz = cargar_colonias()
     otra = "s"
 
@@ -93,13 +102,10 @@ def main():
 
     guardar_colonias(matriz)
 
-
     print("\n--- Resultados ---")
     for fila in matriz:
         print(f"Puntuacion de {fila[0]}: {fila[1]:.2f}")
         print(f"Prioridad: {fila[2]}")
-
- #ramon ramirez estuvo aqui
 
     mayor = matriz[0]
     for fila in matriz:
@@ -113,7 +119,8 @@ def main():
     for fila in matriz:
         reporte.write(f"Puntuacion de {fila[0]}: {fila[1]:.2f}\n")
         reporte.write(f"Prioridad: {fila[2]}\n")
-    reporte.write(f"\nColonia con mayor prioridad: {mayor[0]} ({mayor[1]:.2f})\n")
+    reporte.write(f"\nColonia con mayor prioridad: {mayor[0]} "
+                  f"({mayor[1]:.2f})\n")
     reporte.close()
 
     print("Se guardaron los datos en colonias.txt y reporte.txt")
